@@ -32,7 +32,7 @@ Registry服务默认会将上传的镜像保存在容器的/var/lib/registry，�
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++   
 /etc/docker/registry/config.yml  //registry的配置文件
 
-#dockerrun -d -v /home/config.yml:/etc/docker/registry/config.yml -p 4000:5000 --nametest_registryregistry:2.4.1
+ #dockerrun -d -v /home/config.yml:/etc/docker/registry/config.yml -p 4000:5000 --nametest_registryregistry:2.4.1
 这里需要说明一点，在启动仓库时，需在配置文件中的storage配置中增加delete=true配置项，允许删除镜像，本次试验采用如下配置文件：
 
 root@SZX1000041895:/# cat /home/config.yml
@@ -70,7 +70,7 @@ docker pull daocloud.io/library/registry
 
 2.启动 Registry： 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++   
-#docker run -d -p 15000:5000 --restart=always --name registry_haha -v /mnt/myregistry:/var/lib/registry daocloud.io/library/registry  #
+ #docker run -d -p 15000:5000 --restart=always --name registry_haha -v /mnt/myregistry:/var/lib/registry daocloud.io/library/registry  #
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++     
 
 
@@ -87,12 +87,12 @@ Get https://172.16.254.72:15000/v1/_ping: http: server gave HTTP response to HTT
 1）.在client端，即上传镜像的一端”/etc/docker/“目录下，创建”daemon.json“文件。在文件中写入：
 { "insecure-registries":["172.16.254.72:15000"] }
 
-#vim /etc/docker/daemon.json
+ #vim /etc/docker/daemon.json
 保存退出后，重启docker，问题解决。
 参考链接：http://www.cnblogs.com/hobinly/p/6110624.html
 
 2）.通过修改docker启动脚本（在Registry手册中讲到，如果采用insecure registry的模式，那么所有与Registry交互的主机上的Docker Daemon都要配置：–insecure-registry选项）
-#vim /etc/systemd/system/docker.service 
+ #vim /etc/systemd/system/docker.service 
 修改此行内容（实际只需要添加--insecure-registry 172.16.254.72:15000）：
 ExecStart=/usr/bin/dockerd -H tcp://127.0.0.1:2375 -H unix:///var/run/docker.sock --insecure-registry 172.16.254.72:15000
 保存退出后，重启docker，问题解决。 
@@ -211,7 +211,7 @@ docker push 172.16.254.72:15000/konradkleine/docker-registry-frontend:v2
 因为利用官方镜像搭建的私有docker-registry本身并没有fronted（类dockerhub），所以需要再运行一个docker-registry-frontend容器作为fronted，方便用户查看和使用。
 +++++++++++++++++++++++++++++++++++++++++++++++++++    
 1.拉取镜像
-#docker pull konradkleine/docker-registry-frontend:v2
+ #docker pull konradkleine/docker-registry-frontend:v2
 
 运行docker-registry-frontend，以只读模式
 ++++++++++++++++++++++++++++++++++++++++++++++++++  
