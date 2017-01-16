@@ -10,10 +10,9 @@ LVS 简称 Linux Virtual Server，在实际环境中经常作为B/S结构的网�
  
 
 这里我简单画一下LVS在应用时的部署环境：
-
  
-![](http://dl.iteye.com/upload/picture/pic/94648/41026942-a77d-3a2d-89f1-badea436b09d.gif)
-LVS
+![LVS](http://dl.iteye.com/upload/picture/pic/94648/41026942-a77d-3a2d-89f1-badea436b09d.gif)
+
 
  
 
@@ -50,10 +49,8 @@ LVS的核心技术在与三种方法的使用，这里先介绍第一种模式�
 一、传统的NAT模式
 
  
-![](http://dl.iteye.com/upload/picture/pic/94650/287405fb-f64e-3c28-9f0c-9df91b43daec.gif)
-LVS NAT模式
+![LVS NAT模式](http://dl.iteye.com/upload/picture/pic/94650/287405fb-f64e-3c28-9f0c-9df91b43daec.gif)
 
- 
 
 用户访问的步骤如上图，其中LVS NAT模式会根据一张调度列表，选择一个Apache的IP地址，将数据包转发
 
