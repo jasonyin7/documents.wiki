@@ -1,13 +1,15 @@
-#docker_registry_internal
+搭建内部## docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
 <pre><code>
-搭建内部docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
-
 介绍：
 docker-hub和docker-registry的分工如下：
-
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++   
 docker-hub
 
-负责保存集中的信息访问，关于用户账户，镜像的效验码，公共和私人镜像仓库的区分
+负责保存集中的信息访问，关于
+
+    用户账户
+    镜像的效验码
+    公共和私人镜像仓库的区分
 
 docker-hub有几个组件：
 
@@ -15,7 +17,7 @@ docker-hub有几个组件：
     Meta-data 元数据存储（附注、星级、公共库清单）
     访问认证
     token管理
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++    
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 dokcer-registry
 
 有这么几个特性
@@ -29,17 +31,17 @@ dokcer-registry
 	
 参考链接：http://cloud.51cto.com/art/201501/463682.htm
 
-Registry服务默认会将上传的镜像保存在容器的/var/lib/registry，我们将主机的/opt/registry目录挂载到该目录，即可实现将镜像保存到主机的/opt/registry目录了。  
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++   
+Registry服务默认会将上传的镜像保存在容器的/var/lib/registry，我们将主机的/opt/registry目录挂载到该目录，即可实现将镜像保存到主机的/opt/registry目录了。
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++	 
 /etc/docker/registry/config.yml  //registry的配置文件
 
- #dockerrun -d -v /home/config.yml:/etc/docker/registry/config.yml -p 4000:5000 --nametest_registryregistry:2.4.1  
-这里需要说明一点，在启动仓库时，需在配置文件中的storage配置中增加delete=true配置项，允许删除镜像，本次试验采用如下配置文件：  
+ #docker run -d -v /home/config.yml:/etc/docker/registry/config.yml -p 4000:5000 --nametest_registryregistry:2.4.1
+这里需要说明一点，在启动仓库时，需在配置文件中的storage配置中增加delete=true配置项，允许删除镜像，本次试验采用如下配置文件：
 
 root@SZX1000041895:/# cat /home/config.yml
 version: 0.1
 log:
-   fields:
+  fields:
     service: registry
 storage:
     delete:
@@ -57,28 +59,22 @@ health:
     enabled: true
     interval: 10s
     threshold: 3
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 
-++++++++++++++++++++++++++++++++++++++++++++++++++++++     
-	
-	
-	
+例：sudo docker run –d –p 80:5000 --restart=always --name registry -v /opt/myregistry:/var/lib/registry registry:2  （本例中未添加可以删除镜像的字段DELETE）
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
+操作步骤：
 
-例：sudo docker run –d –p 80:5000 --restart=always --name registry -v /opt/myregistry:/var/lib/registry registry:2  （本例中未添加可以删除镜像的字段DELETE）  
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++  
-操作步骤：  
+1.拉取镜像:
+docker pull daocloud.io/library/registry
 
-1.拉取镜像:  
-docker pull daocloud.io/library/registry  
+2.启动 Registry：
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
+  #docker run -d -p 15000:5000 --restart=always --name registry_haha -v /mnt/myregistry:/var/lib/registry daocloud.io/library/registry  #
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 
-2.启动 Registry：   
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++     
- #docker run -d -p 15000:5000 --restart=always --name registry_haha -v /mnt/myregistry:/var/lib/registry   daocloud.io/library/registry  
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++     
-
-
-通过访问http://172.16.254.72:15000/什么都看不到，可以访问http://172.16.254.72:15000/v2/ 得到jason数据。  
-
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++    
+通过访问http://172.16.254.72:15000/什么都看不到，可以访问http://172.16.254.72:15000/v2/ 得到jason数据。
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 解决docker registry push错误“server gave HTTP response to HTTPS client”：
 [root@worker2 registry]# docker push 172.16.254.72:15000/nginx_k
 The push refers to a repository [172.16.254.72:15000/nginx_k]
@@ -97,8 +93,8 @@ Get https://172.16.254.72:15000/v1/_ping: http: server gave HTTP response to HTT
  #vim /etc/systemd/system/docker.service 
 修改此行内容（实际只需要添加--insecure-registry 172.16.254.72:15000）：
 ExecStart=/usr/bin/dockerd -H tcp://127.0.0.1:2375 -H unix:///var/run/docker.sock --insecure-registry 172.16.254.72:15000
-保存退出后，重启docker，问题解决。 
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++   
+保存退出后，重启docker，问题解决。
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 
 3.上传镜像（测试将已经存在的nginx_k镜像上传到新搭建的registry）
 
@@ -189,7 +185,7 @@ daocloud.io/library/registry     latest              c9bd19d022f6        10 week
 jasonyin7/busybox                latest              e02e811dd08f        11 weeks ago        1.093 MB
 jenkins                          latest              a94b49bb279b        3 months ago        714.5 MB
 
-++++++++++++++++++++++++++++++++++++++++++++++++++++++   
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 再次测试push镜像（docker-registry-frontend）-->docker-registry的前端web页面
 
 docker tag konradkleine/docker-registry-frontend:v2 172.16.254.72:15000/konradkleine/docker-registry-frontend:v2
@@ -208,15 +204,16 @@ docker push 172.16.254.72:15000/konradkleine/docker-registry-frontend:v2
 [root@worker2 registry]# curl http://172.16.254.72:15000/v2/konradkleine/docker-registry-frontend/tags/list
 {"name":"konradkleine/docker-registry-frontend:v2","tags":["latest"]}
 [root@worker2 registry]# 
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++    
-+++++++++++++++++++++++++++++++++++++++++++++++++++++    
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 因为利用官方镜像搭建的私有docker-registry本身并没有fronted（类dockerhub），所以需要再运行一个docker-registry-frontend容器作为fronted，方便用户查看和使用。
-+++++++++++++++++++++++++++++++++++++++++++++++++++    
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 1.拉取镜像
- #docker pull konradkleine/docker-registry-frontend:v2
+#docker pull konradkleine/docker-registry-frontend:v2
 
 运行docker-registry-frontend，以只读模式
-++++++++++++++++++++++++++++++++++++++++++++++++++  
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 sudo docker run \
   -d \
   -e ENV_DOCKER_REGISTRY_HOST=ENTER-YOUR-REGISTRY-HOST-HERE \
@@ -224,7 +221,7 @@ sudo docker run \
   -e ENV_MODE_BROWSE_ONLY=true \
   -p 8080:80 \
   konradkleine/docker-registry-frontend:v2
-+++++++++++++++++++++++++++++++++++++++++++++++++++  
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 2.运行容器
 docker run \
   -d \
@@ -233,7 +230,7 @@ docker run \
   -p 18000:80 \
   --restart=always \
   konradkleine/docker-registry-frontend:v2                （虚拟机test）
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++     
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 docker run \
   -d \
   -e ENV_DOCKER_REGISTRY_HOST=192.168.200.232 \
@@ -241,20 +238,20 @@ docker run \
   -p 18000:80 \
   --restart=always \
   konradkleine/docker-registry-frontend:v2                 (内网服务器)
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 [root@worker2 registry]# docker ps
 CONTAINER ID        IMAGE                                      COMMAND                  CREATED             STATUS              PORTS                           NAMES
 908b1d5e1017        konradkleine/docker-registry-frontend:v2   "/bin/sh -c $START_SC"   58 minutes ago      Up 58 minutes       443/tcp, 0.0.0.0:8070->80/tcp   berserk_cray
 9151e1fa72e9        daocloud.io/library/registry:2.5.1         "/entrypoint.sh /etc/"   About an hour ago   Up About an hour    0.0.0.0:15000->5000/tcp         registry_v2
 [root@worker2 registry]# 
 
-
 通过浏览器访问：http://172.16.254.72:8070
 
 OK，看到了Repositories &images，finish！
 
 外网要拉取镜像的话要在VPN映射fronted、registry的两个地址（否则fronted上面看见这个命令，无法pull。docker pull 192.168.200.232:15000/centos:latest ）
-</code></pre>
+<code/><pre/>
+
 
 
 
