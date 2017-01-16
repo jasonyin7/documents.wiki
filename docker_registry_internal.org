@@ -1,4 +1,4 @@
-> 搭建内部docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
+* * * * 搭建内部docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
 
 介绍：
 docker-hub和docker-registry的分工如下：
@@ -256,7 +256,7 @@ CONTAINER ID        IMAGE                                      COMMAND          
 OK，看到了Repositories &images，finish！
 
 外网要拉取镜像的话要在VPN映射fronted、registry的两个地址（否则fronted上面看见这个命令，无法pull。docker pull 192.168.200.232:15000/centos:latest ）
-> 
+
 
 
 
