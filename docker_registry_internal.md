@@ -1,26 +1,18 @@
-搭建内部## docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
+## docker_registry_internal
+搭建内部 docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
 <pre><code>
 介绍：
 docker-hub和docker-registry的分工如下：
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++   
 docker-hub
-
-负责保存集中的信息访问，关于
-
-    用户账户
-    镜像的效验码
-    公共和私人镜像仓库的区分
-
+负责保存集中的信息访问，用户账户,镜像的效验码,公共和私人镜像仓库的区分
 docker-hub有几个组件：
-
     Web UI
     Meta-data 元数据存储（附注、星级、公共库清单）
     访问认证
     token管理
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
-dokcer-registry
-
-有这么几个特性
+dokcer-registry有这么几个特性:
 
     存储镜像、以及镜像层的家族谱系
     没有用户账户数据
