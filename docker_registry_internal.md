@@ -1,7 +1,8 @@
-# 搭建内部docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
+搭建内部docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
+
 
 介绍：
-docker-hub和docker-registry的分工如下：
+## docker-hub和docker-registry的分工如下：
 ==========================================================================================================================
 docker-hub
 
@@ -31,35 +32,38 @@ dokcer-registry
 	
 参考链接：http://cloud.51cto.com/art/201501/463682.htm
 
+
+
 Registry服务默认会将上传的镜像保存在容器的/var/lib/registry，我们将主机的/opt/registry目录挂载到该目录，即可实现将镜像保存到主机的/opt/registry目录了。
+
 =========================================================================================================================
 
- /etc/docker/registry/config.yml  //registry的配置文件
+ /etc/docker/registry/config.yml    //registry的配置文件
 
  #docker run -d -v /home/config.yml:/etc/docker/registry/config.yml -p 4000:5000 --nametest_registryregistry:2.4.1
 这里需要说明一点，在启动仓库时，需在配置文件中的storage配置中增加delete=true配置项，允许删除镜像，本次试验采用如下配置文件：
 
-root@SZX1000041895:/# cat /home/config.yml
-version: 0.1
-log:
-  fields:
-    service: registry
-storage:
-    delete:
-        enabled: true
-    cache:
-        blobdescriptor: inmemory
-    filesystem:
-        rootdirectory: /var/lib/registry
-http:
-    addr: :5000
-    headers:
-        X-Content-Type-Options: [nosniff]
-health:
-  storagedriver:
-    enabled: true
-    interval: 10s
-    threshold: 3
+root@SZX1000041895:/ # cat /home/config.yml
+version: 0.1  
+log:  
+  fields:  
+    service: registry  
+storage:  
+    delete:  
+        enabled: true  
+    cache:  
+        blobdescriptor: inmemory  
+    filesystem:  
+        rootdirectory: /var/lib/registry  
+http:  
+    addr: :5000  
+    headers:  
+        X-Content-Type-Options: [nosniff]  
+health:  
+  storagedriver:  
+    enabled: true  
+    interval: 10s  
+    threshold: 3  
 ==========================================================================================================================
 
 	
@@ -256,6 +260,7 @@ CONTAINER ID        IMAGE                                      COMMAND          
 OK，看到了Repositories &images，finish！
 
 外网要拉取镜像的话要在VPN映射fronted、registry的两个地址（否则fronted上面看见这个命令，无法pull。docker pull 192.168.200.232:15000/centos:latest ）
+
 
 
 
