@@ -36,7 +36,7 @@ Registry服务默认会将上传的镜像保存在容器的/var/lib/registry，�
 这里需要说明一点，在启动仓库时，需在配置文件中的storage配置中增加delete=true配置项，允许删除镜像，本次试验采用如下配置文件：  
 
 root@SZX1000041895:/# cat /home/config.yml
-``version: 0.1
+version: 0.1
      log:
        fields:
         service: registry
@@ -56,7 +56,7 @@ root@SZX1000041895:/# cat /home/config.yml
         enabled: true
         interval: 10s
         threshold: 3
-``
+
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++     
 	
 	
