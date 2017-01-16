@@ -1,4 +1,4 @@
-搭建内部docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
+# 搭建内部docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
 
 介绍：
 docker-hub和docker-registry的分工如下：
@@ -32,10 +32,11 @@ dokcer-registry
 参考链接：http://cloud.51cto.com/art/201501/463682.htm
 
 Registry服务默认会将上传的镜像保存在容器的/var/lib/registry，我们将主机的/opt/registry目录挂载到该目录，即可实现将镜像保存到主机的/opt/registry目录了。
-##########################################################################################################################
+ ######################################################################################################################
+
 /etc/docker/registry/config.yml  //registry的配置文件
 
-#dockerrun -d -v /home/config.yml:/etc/docker/registry/config.yml -p 4000:5000 --nametest_registryregistry:2.4.1
+ #dockerrun -d -v /home/config.yml:/etc/docker/registry/config.yml -p 4000:5000 --nametest_registryregistry:2.4.1
 这里需要说明一点，在启动仓库时，需在配置文件中的storage配置中增加delete=true配置项，允许删除镜像，本次试验采用如下配置文件：
 
 root@SZX1000041895:/# cat /home/config.yml
@@ -71,9 +72,9 @@ health:
 1.拉取镜像:
 docker pull daocloud.io/library/registry
 
-2.启动 Registry：
+2.启动 Registry： 
 ##########################################################################################################################
-#docker run -d -p 15000:5000 --restart=always --name registry_haha -v /mnt/myregistry:/var/lib/registry daocloud.io/library/registry  #
+#docker run -d -p 15000:5000 --restart=always --name registry_haha -v /mnt/myregistry:/var/lib/registry daocloud.io/library/registry  
 ##########################################################################################################################
 
 
