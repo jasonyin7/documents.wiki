@@ -1,4 +1,4 @@
-## docker_registry_internal
+# docker_registry_internal  
 搭建内部 docker-registry + docker-registry-frontend（相当于docker-registry + docker-hub）步骤：
 <pre><code>
 介绍：
@@ -10,10 +10,9 @@ docker-hub有几个组件：
     Web UI
     Meta-data 元数据存储（附注、星级、公共库清单）
     访问认证
-    token管理
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
-dokcer-registry有这么几个特性:
+    token管理 
 
+dokcer-registry有这么几个特性:
     存储镜像、以及镜像层的家族谱系
     没有用户账户数据
     不知道用户的账户和安全性
@@ -23,6 +22,7 @@ dokcer-registry有这么几个特性:
 	
 参考链接：http://cloud.51cto.com/art/201501/463682.htm
 
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++  
 Registry服务默认会将上传的镜像保存在容器的/var/lib/registry，我们将主机的/opt/registry目录挂载到该目录，即可实现将镜像保存到主机的/opt/registry目录了。
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++	 
 /etc/docker/registry/config.yml  //registry的配置文件
