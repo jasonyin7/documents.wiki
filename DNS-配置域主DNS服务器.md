@@ -15,7 +15,6 @@ BIND支持目前市面上所有的主流操作系统，包括Linux、Windows、M
 
 我们的CentOS上并没有默认安装BIND这个软件，所以我们需要手动对其进行安装，这里使用yum的方式来进行安装
 复制代码
-
 [root@xiaoluo ~]# yum install -y bind bind-chroot bind-utils
 
 Loaded plugins: fastestmirror, refresh-packagekit, security
@@ -88,48 +87,31 @@ Running Transaction
 Installed:
   bind.x86_64 32:9.8.2-0.17.rc1.el6_4.4                                         
   bind-chroot.x86_64 32:9.8.2-0.17.rc1.el6_4.4                                  
-
 Updated:
   bind-utils.x86_64 32:9.8.2-0.17.rc1.el6_4.4                                   
-
 Dependency Updated:
   bind-libs.x86_64 32:9.8.2-0.17.rc1.el6_4.4                                    
-
-Complete!
-
-复制代码
-
+Complete!  
  
+我们这里一共安装了三个文件，一个是bind的主程序，一个是bind-chroot，还有一个是bind-utils，这两个包一般我们在安装bind时都要用到的，包括bind的拓展功能以及伪根等等，所以我们一并将其安装了。  
+BIND的服务名是 named，因为BIND提供的是DNS服务，而DNS默认的协议是TCP与UDP协议，所以BIND服务在启动以后会占用53(Domain), 953(mdc)这两个端口号  
 
-我们这里一共安装了三个文件，一个是bind的主程序，一个是bind-chroot，还有一个是bind-utils，这两个包一般我们在安装bind时都要用到的，包括bind的拓展功能以及伪根等等，所以我们一并将其安装了
+三、BIND的配置文件  
+安装完BIND以后，BIND的主配置文件通常是保存在两个位置：  
+/etc/named.conf　　-BIND服务主配置文件  
+/var/named/　　-域的zone配置文件  
+但是我们如果在安装了 bind-chroot 这个程序以后，BIND的主配置文件存放位置就变了，此时BIND的主配置文件会被封装到一个伪根目录内，此时的配置文件位置为：  
+/var/named/chroot/etc/named.conf　　-BIND服务主配置文件  
+/var/named/chroot/var/named　　-域的zone配置文件  
 
-BIND的服务名是 named，因为BIND提供的是DNS服务，而DNS默认的协议是TCP与UDP协议，所以BIND服务在启动以后会占用53(Domain), 953(mdc)这两个端口号
+为什么安装了bind-chroot以后，BIND的主配置文件的存放位置变了呢？这里就涉及到了一个伪根的知识，chroot是通过将相关文件封装到一个伪根目录内，已达到安全防护的目的，一旦该程序被攻破，将只能访问到伪根目录内的内容，而并不是真实的根目录。我们知道Linux的根目录是 / ，我们的服务如果安装了chroot这个程序，此时我们的服务的配置文件都会被安装到我们的伪根里面，会在里面生成一个与原来服务完全相同的一个目录体系结构。我们知道 /var/named/chroot 这个肯定不是我们的根目录，但是如果在安装了chroot以后，该服务的根目录就会把 /var/named/chroot 当成是自己的根目录，这样就可以对我们的真实根目录进行保护，所以建议大家在安装网络服务时最好都附带安装上chroot这个程序。  　
 
-三、BIND的配置文件
-
-安装完BIND以后，BIND的主配置文件通常是保存在两个位置：
-
-/etc/named.conf　　-BIND服务主配置文件
-
-/var/named/　　-域的zone配置文件
-
-但是我们如果在安装了 bind-chroot 这个程序以后，BIND的主配置文件存放位置就变了，此时BIND的主配置文件会被封装到一个伪根目录内，此时的配置文件位置为：
-
-/var/named/chroot/etc/named.conf　　-BIND服务主配置文件
-
-/var/named/chroot/var/named　　-域的zone配置文件
-
-为什么安装了bind-chroot以后，BIND的主配置文件的存放位置变了呢？这里就涉及到了一个伪根的知识，chroot是通过将相关文件封装到一个伪根目录内，已达到安全防护的目的，一旦该程序被攻破，将只能访问到伪根目录内的内容，而并不是真实的根目录。我们知道Linux的根目录是 / ，我们的服务如果安装了chroot这个程序，此时我们的服务的配置文件都会被安装到我们的伪根里面，会在里面生成一个与原来服务完全相同的一个目录体系结构。我们知道 /var/named/chroot 这个肯定不是我们的根目录，但是如果在安装了chroot以后，该服务的根目录就会把 /var/named/chroot 当成是自己的根目录，这样就可以对我们的真实根目录进行保护，所以建议大家在安装网络服务时最好都附带安装上chroot这个程序，有关chroot的更多知识，可以参考这篇文章  　理解chroot　　
-
-不同于其他的服务，BIND服务在安装完以后不会有预置的配置文件，其他服务比如samba、httpd服务安装完以后其目录下都会有一些配置文件，而BIND服务是没有的，怎么办呢？我们通常在安装完BIND服务以后，有关该服务的一些文档都会保存在 /usr/share/doc 这个目录下，在 (/usr/share/doc/bind-9.8.2/)这个目录下有我们BIND配置文件的模板，我们只需要将其拷贝到其伪根目录下即可：
-
+不同于其他的服务，BIND服务在安装完以后不会有预置的配置文件，其他服务比如samba、httpd服务安装完以后其目录下都会有一些配置文件，而BIND服务是没有的，怎么办呢？我们通常在安装完BIND服务以后，有关该服务的一些文档都会保存在 /usr/share/doc 这个目录下，在 (/usr/share/doc/bind-9.8.2/)这个目录下有我们BIND配置文件的模板，我们只需要将其拷贝到其伪根目录下即可：  
 [root@xiaoluo ~]# cd /usr/share/doc/bind-9.8.2/sample/
 [root@xiaoluo sample]# ls
 etc  var
 
-我们看到，在sample目录下有两个文件夹，etc和var，我们将其拷贝过去即可
-复制代码
-
+我们看到，在sample目录下有两个文件夹，etc和var，我们将其拷贝过去即可  
 [root@xiaoluo ~]# cp -rv /usr/share/doc/bind-9.8.2/sample/etc/* /var/named/chroot/etc/
 `/usr/share/doc/bind-9.8.2/sample/etc/named.conf' -> `/var/named/chroot/etc/named.conf'
 `/usr/share/doc/bind-9.8.2/sample/etc/named.rfc1912.zones' -> `/var/named/chroot/etc/named.rfc1912.zones'
@@ -146,10 +128,7 @@ etc  var
 `/usr/share/doc/bind-9.8.2/sample/var/named/my.external.zone.db' -> `/var/named/chroot/var/named/my.external.zone.db'
 `/usr/share/doc/bind-9.8.2/sample/var/named/data' -> `/var/named/chroot/var/named/data'
 
-复制代码
-
 这个时候我们的根目录下就有了配置文件模板了，我们先来看看 named.conf 这个主配置文件的内容，其里面的代码行数非常多啊，因为模板文件将所有的情况都列在里面了，但是我们其实用不了那么多的东西，这里我们只需要保留最基本的几行即可，我们 named.conf 的最小化配置文件如下：
-复制代码
 
 [root@xiaoluo etc]# vim named.conf
 
@@ -176,7 +155,6 @@ options
 
 };
 
-复制代码
 
 这个就是我们 named.conf 最小化的配置了，指定了 named 的工作目录，指定了IPv4、IPv6的端口以及IP地址
 
