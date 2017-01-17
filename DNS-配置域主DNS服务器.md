@@ -36,11 +36,11 @@ Resolving Dependencies
 ---> Package bind-libs.x86_64 32:9.8.2-0.17.rc1.el6_4.4 will be an update
 --> Finished Dependency Resolution
 
-Dependencies Resolved
-
-================================================================================
+Dependencies Resolved  
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
  Package          Arch        Version                        Repository    Size
-================================================================================
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 Installing:
  bind             x86_64      32:9.8.2-0.17.rc1.el6_4.4      updates      4.0 M
  bind-chroot      x86_64      32:9.8.2-0.17.rc1.el6_4.4      updates       71 k
@@ -50,7 +50,7 @@ Updating for dependencies:
  bind-libs        x86_64      32:9.8.2-0.17.rc1.el6_4.4      updates      878 k
 
 Transaction Summary
-================================================================================
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Install       2 Package(s)
 Upgrade       2 Package(s)
 
@@ -60,7 +60,7 @@ Downloading Packages:
 (2/4): bind-chroot-9.8.2-0.17.rc1.el6_4.4.x86_64.rpm     |  71 kB     00:00     
 (3/4): bind-libs-9.8.2-0.17.rc1.el6_4.4.x86_64.rpm       | 878 kB     00:00     
 (4/4): bind-utils-9.8.2-0.17.rc1.el6_4.4.x86_64.rpm      | 182 kB     00:00     
---------------------------------------------------------------------------------
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Total                                           1.4 MB/s | 5.1 MB     00:03     
 warning: rpmts_HdrFromFdno: Header V3 RSA/SHA1 Signature, key ID c105b9de: NOKEY
 Retrieving key from file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-6
