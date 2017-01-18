@@ -404,6 +404,9 @@ cnblogs.com.        86400    IN    AAAA    ::1
 zone cnblogs.com.zone/IN: loaded serial 0
 OK
 
+参考链接：   http://www.cnblogs.com/xiaoluo501395377/archive/2013/06/06/3120326.html  
+            http://www.cnblogs.com/xiaoluo501395377/archive/2013/06/07/3123079.html  
+
 通过这两个命令我们就可以在配置完BIND主配置文件以及zone文件以后对其进行文件排查了，如果没有返回信息，则表示配置没有问题
 
 <code/><pre/>
