@@ -97,4 +97,6 @@ openConnection()
 
 openConnection()方法就可以getOutputStream（）以及 getInputStream()
 可以更灵活的进行request和response 
+
+参考其他链接：http://www.ruanyifeng.com/blog/2011/09/restful.html
 <code/><pre/>
